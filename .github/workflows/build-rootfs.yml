@@ -1,0 +1,45 @@
+name: Build Kaizen Max Ubuntu 24.04 ARM64 Rootfs
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+  schedule:
+    # Weekly refresh every Sunday at 03:00 UTC
+    - cron: '0 3 * * 0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-rootfs:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install host packing tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pigz curl tar
+
+      - name: Build Kaizen Max Ubuntu 24.04 ARM64 rootfs
+        run: |
+          chmod +x scripts/build-rootfs.sh
+          sudo bash scripts/build-rootfs.sh
+
+      - name: Publish to GitHub Release (latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Kaizen Max Ubuntu 24.04 ARM64 Rootfs
+          make_latest: true
+          body: |
+            Automated ARM64 PRoot-optimized Ubuntu 24.04 (Noble) rootfs for **KaizenManas Advanced**.
+
+            - Direct URL: `https://github.com/Aj-Niplex/kaizen-ubuntu-rootfs/releases/latest/download/kaizen-ubuntu-24.04-arm64-max.tar.gz`
+            - Includes: Python 3, pip, uv, Node.js, npm, Git, GitHub CLI (`gh`), ripgrep, fd, jq, sqlite3, yt-dlp, ffmpeg, pandoc, tmux, gcc/g++, and Android PRoot `apt`/DNS fixes.
+          files: |
+            dist/kaizen-ubuntu-24.04-arm64-max.tar.gz
+            dist/kaizen-ubuntu-24.04-arm64-max.tar.gz.sha256
+            dist/manifest.txt
