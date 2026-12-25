@@ -1,4 +1,4 @@
-name: Build Kaizen Max Ubuntu 24.04 ARM64 Rootfs
+name: Build Kaizen Essential Ubuntu 24.04 ARM64 Rootfs
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends pigz curl tar
 
-      - name: Build Kaizen Max Ubuntu 24.04 ARM64 rootfs
+      - name: Build Kaizen Essential Ubuntu 24.04 ARM64 rootfs
         run: |
           chmod +x scripts/build-rootfs.sh
           sudo bash scripts/build-rootfs.sh
@@ -32,13 +32,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Kaizen Max Ubuntu 24.04 ARM64 Rootfs
+          name: Kaizen Essential Ubuntu 24.04 ARM64 Rootfs
           make_latest: true
           body: |
-            Automated ARM64 PRoot-optimized Ubuntu 24.04 (Noble) rootfs for **KaizenManas Advanced**.
+            Automated lean ARM64 PRoot-optimized Ubuntu 24.04.5 (Noble) rootfs for **KaizenManas Advanced**.
 
             - Direct URL: `https://github.com/Aj-Niplex/kaizen-ubuntu-rootfs/releases/latest/download/kaizen-ubuntu-24.04-arm64-max.tar.gz`
-            - Includes: Python 3, pip, uv, Node.js, npm, Git, GitHub CLI (`gh`), ripgrep, fd, jq, sqlite3, yt-dlp, ffmpeg, pandoc, tmux, gcc/g++, and Android PRoot `apt`/DNS fixes.
+            - Includes: `bash`, `git`, `curl`, `wget`, `python3`, `pip`, `venv`, `yt-dlp`, `jq`, `ripgrep`, `sqlite3`, `zip`/`unzip`, `ssh`, `nano`, and Android PRoot `apt`/DNS fixes. Heavyweight dev/media packages (`nodejs`, `npm`, `bun`, `gcc`/`g++`, `ffmpeg`, `pandoc`) are omitted so devs or AI install them on demand.
           files: |
             dist/kaizen-ubuntu-24.04-arm64-max.tar.gz
             dist/kaizen-ubuntu-24.04-arm64-max.tar.gz.sha256
